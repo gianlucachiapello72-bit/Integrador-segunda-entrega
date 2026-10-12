@@ -1,0 +1,84 @@
+.register-section {
+    h1 {
+        text-align: center;
+        text-transform: uppercase;
+        font-size: var(--font-size-lg);
+        padding-bottom: var(--spacing-lg);
+        padding-top: var(--spacing-lg);
+    }
+
+    p{
+        padding-bottom: var(--spacing-lg);
+        padding-left: var(--spacing-lg);
+        padding-right: var(--spacing-lg);
+        font-size: var(--font-size-lg);
+        text-align: center;
+    }
+}
+
+.register-form {
+    margin: 0 auto;
+    color: var(--primary-color);
+    border-radius: var(--radius-md);
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.register-form label {
+    font-size: var(--font-size-sm);
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.register-form input,
+.register-form textarea {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--alternative-color);
+    border-radius: var(--radius-sm);
+    color: var(--acent-color);
+    font-size: var(--font-size-base);
+    resize: none;
+}
+
+.error-message {
+    color: var(--alternative-color);
+    font-size: var(--font-size-sm);
+}
+
+.register-form button {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md);
+    font-size: var(--font-size-base);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.register-form button:hover {
+    opacity: 0.8;
+}
+
+@media (width > 768px) {
+    .register-section h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    .register-section p {
+        font-size: var(--font-size-base);
+    }
+
+    .register-form {
+        width: 50%;
+        margin: 0 auto;
+    }
+}

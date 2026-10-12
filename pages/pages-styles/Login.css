@@ -1,0 +1,103 @@
+.login-section {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.login-section h1 {
+    font-size: var(--font-size-xl);
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xl);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.login-form label {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    margin-top: var(--spacing-sm);
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.login-form input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid #b5b5b5;
+    border-radius: var(--radius-sm);
+    border-color: var(--alternative-color);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+}
+
+.login-form input::placeholder {
+    color: #b5b5b5;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    color: var(--secondary-color);
+}
+
+.forgot-link {
+    align-self: flex-end;
+    color: var(--acent-color);
+    text-decoration: underline;
+    font-size: var(--font-size-sm);
+}
+
+.login-button {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border: none;
+    border-radius: 999px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    font-size: var(--font-size-base);
+    font-weight: bold;
+    font-family: inherit;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    opacity: 0.8;
+    color: var(--text-color);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-footer {
+    margin-top: var(--spacing-md);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+.login-footer a {
+    color: var(--acent-color);
+    text-decoration: underline;
+}
