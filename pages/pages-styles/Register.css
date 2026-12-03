@@ -45,6 +45,16 @@
     resize: none;
 }
 
+.register-form select {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--alternative-color);
+    border-radius: var(--radius-sm);
+    color: var(--acent-color);
+    font-size: var(--font-size-base);
+    background-color: var(--background-color);
+}
+
 .error-message {
     color: var(--alternative-color);
     font-size: var(--font-size-sm);
