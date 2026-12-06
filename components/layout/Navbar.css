@@ -91,6 +91,59 @@
     color: var(--alternative-color);
 }
 
+.cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: var(--acent-color);
+    color: var(--text-color);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-actions a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-name {
+    display: none;
+    color: var(--alternative-color);
+    font-size: var(--font-size-sm);
+}
+
+.logout-btn {
+    min-height: 44px;
+    padding: 0 var(--spacing-sm);
+    background: none;
+    border: 1px solid var(--alternative-color);
+    border-radius: var(--radius-sm);
+    color: var(--alternative-color);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
 @media (width > 768px) {
     .hamburguesa {
         display: none;
@@ -138,5 +191,14 @@
     .user-actions svg {
         font-size: var(--font-size-xl);
         padding: var(--spacing-xl);
+    }
+
+    .cart-badge {
+        top: 14px;
+        right: 6px;
+    }
+
+    .user-name {
+        display: inline;
     }
 }

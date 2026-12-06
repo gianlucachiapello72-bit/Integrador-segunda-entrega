@@ -67,7 +67,7 @@ export default function Home() {
                     <Loader />
                 ) : (
                     <div className="product-container">
-                        {products.map((product) => (
+                        {products.slice(0, 10).map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}
                     </div>

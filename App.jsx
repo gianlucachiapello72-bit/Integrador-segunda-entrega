@@ -11,6 +11,8 @@ import ProductDetail from './pages/ProductDetail'
 import AdminUsers from './pages/AdminUsers'
 import Login from './pages/Login'
 import './src/App.css'
+import Cart from "./pages/Cart";
+import AdminRoute from './pages/AdminRute'
 
 function App() {
 
@@ -22,11 +24,12 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/products/:id' element={<ProductDetail />} />
           <Route path='/products' element={<Products />} />
+          <Route path='/cart' element={<Cart />} />
           <Route path='/about' element={<About />} />
           <Route path='/contact' element={<Contact />} />
           <Route path='/register' element={<Register />} />
-          <Route path='/admin-products' element={<AdminProducts />} />
-          <Route path='/admin-users' element={<AdminUsers />} />
+          <Route path='/admin-products' element={<AdminRoute><AdminProducts /></AdminRoute>} />
+          <Route path='/admin-users' element={<AdminRoute><AdminUsers /></AdminRoute>} />
           <Route path='/login' element={<Login />} />
         </Routes>
       </main>

@@ -4,10 +4,16 @@ import { useForm } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import "./pages-styles/Login.css";
+import { useUser } from "../components/context/UseUser";
+
+
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
+
+    const { login } = useUser();
+
     const [showPassword, setShowPassword] = useState(false);
 
     const {
@@ -17,8 +23,8 @@ export default function Login() {
         formState: { errors, isSubmitting },
     } = useForm();
 
-    const onSubmit = (data) => {
-        console.log("Datos de login:", data);
+    const onSubmit = async (data) => {
+        await login(data);
         reset();
     };
 
@@ -78,5 +84,7 @@ export default function Login() {
                 ¿No tenés cuenta aún? <Link to="/register">Crear cuenta</Link>
             </p>
         </section>
+
+
     );
 }

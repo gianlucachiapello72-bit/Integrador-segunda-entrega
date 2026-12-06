@@ -4,8 +4,12 @@ import "./Navbar.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark, faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import { faHome, faUser } from "@fortawesome/free-regular-svg-icons";
+import { useOrder } from "../context/OrderProvider";
+import { useUser } from "../context/UseUser";
 
 export default function NavBar() {
+    const { count } = useOrder();
+    const { user, logout } = useUser();
     const [menuAbierto, setMenuAbierto] = useState(false);
 
     const toggleMenu = () => setMenuAbierto(!menuAbierto);
@@ -49,8 +53,22 @@ export default function NavBar() {
 
                 <div className="user-actions">
                     <Link to="/"><FontAwesomeIcon icon={faHome} /></Link>
-                    <Link to="/products"><FontAwesomeIcon icon={faCartShopping} /></Link>
-                    <Link to="/login"><FontAwesomeIcon icon={faUser} /></Link>
+                    <Link to="/cart" className="cart-link">
+                        <FontAwesomeIcon icon={faCartShopping} />
+                        {count > 0 && <span className="cart-badge">{count}</span>}
+                    </Link>
+                    {user ? (
+                        <>
+                            <span className="user-name">Hola, {user.name?.split(" ")[0]}</span>
+                            <button type="button" className="logout-btn" onClick={logout}>
+                                Salir
+                            </button>
+                        </>
+                    ) : (
+                        <Link to="/login" aria-label="Iniciar sesión">
+                            <FontAwesomeIcon icon={faUser} />
+                        </Link>
+                    )}
                 </div>
             </div>
         </header>

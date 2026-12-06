@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBasketShopping, faEye } from "@fortawesome/free-solid-svg-icons";
 import "../../pages/pages-styles/Home.css";
+import { useOrder } from "../context/OrderProvider";
 
-export default function ProductCard({ product, onAddToCart }) {
+export default function ProductCard({ product }) {
+    const { addItemToCart } = useOrder();
     const { id, name, category, price, image, stock } = product;
-
+    
     const sinStock = stock === 0;
     return (
         <div className="product-card">
@@ -25,7 +27,7 @@ export default function ProductCard({ product, onAddToCart }) {
                 <button
                     type="button"
                     className="main-button"
-                    onClick={() => onAddToCart?.(product)}
+                    onClick={() => addItemToCart(product)}
                     disabled={sinStock}
                 >
                     <FontAwesomeIcon icon={faBasketShopping} />
